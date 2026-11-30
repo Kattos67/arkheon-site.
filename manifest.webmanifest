@@ -1,0 +1,19 @@
+{
+  "name": "ARKHEON",
+  "short_name": "ARKHEON",
+  "description": "Herramientas digitales libres y gratuitas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

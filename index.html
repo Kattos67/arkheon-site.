@@ -652,9 +652,9 @@
       <p class="text-xs text-slate-400 lang-fade" data-i18n="footer_note">
         Sitio informativo sin anuncios • Anuncios internos en las apps • DuleDat y Ukke en desarrollo.
       </p>
-      <nav class="flex items-center gap-4 text-xs" aria-label="Enlaces legales">
-        <a href="/privacy.html" class="text-slate-400 hover:text-sky-300 transition-colors">Privacidad</a>
-        <a href="/terms.html" class="text-slate-400 hover:text-sky-300 transition-colors">Términos</a>
+      <nav id="legal-links" class="flex items-center gap-4 text-xs" aria-label="Enlaces legales">
+        <a href="/privacy.html" class="text-slate-400 hover:text-sky-300 transition-colors" data-i18n="privacy_link">Privacidad</a>
+        <a href="/terms.html" class="text-slate-400 hover:text-sky-300 transition-colors" data-i18n="terms_link">Términos</a>
       </nav>
     </div>
   </footer>
@@ -678,6 +678,9 @@
         nav_vision: "Visión",
         nav_contact: "Contacto",
         language_selector: "Selector de idioma",
+        legal_nav: "Enlaces legales",
+        privacy_link: "Privacidad",
+        terms_link: "Términos",
         menu_open: "Abrir menú",
         menu_close: "Cerrar menú",
         hero_badge: "Proyecto Individual en Desarrollo",
@@ -729,6 +732,9 @@
         nav_vision: "Vision",
         nav_contact: "Contact",
         language_selector: "Language selector",
+        legal_nav: "Legal links",
+        privacy_link: "Privacy",
+        terms_link: "Terms",
         menu_open: "Open menu",
         menu_close: "Close menu",
         hero_badge: "Solo Project in Development",
@@ -816,6 +822,7 @@
       const btnEs = document.getElementById('btn-es');
       const btnEn = document.getElementById('btn-en');
       document.getElementById('language-selector').setAttribute('aria-label', translations[lang].language_selector);
+      document.getElementById('legal-links').setAttribute('aria-label', translations[lang].legal_nav);
       btnEs.setAttribute('aria-pressed', String(lang === 'es'));
       btnEn.setAttribute('aria-pressed', String(lang === 'en'));
 

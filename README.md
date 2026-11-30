@@ -1,6 +1,6 @@
 # ARKHEON
 
-Sitio estático bilingüe de ARKHEON. El código se guarda en GitHub y Cloudflare Pages lo publica automáticamente en `thearkheon.com`.
+Sitio estático bilingüe de ARKHEON. El código se guarda en GitHub. Cloudflare Pages lo publicará automáticamente en `thearkheon.com` después de conectar el repositorio y configurar el despliegue.
 
 ## Contenido
 

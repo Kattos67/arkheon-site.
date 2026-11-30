@@ -38,6 +38,7 @@ El proyecto no requiere compilación ni dependencias de Node.js. El sitio carga 
 
 - DuleDat: todavía no está publicado; no hay fecha ni enlace público.
 - Ukke: en desarrollo; no hay fecha de lanzamiento anunciada.
-- El sitio no muestra anuncios ni usa herramientas de analítica.
+- El sitio web no muestra anuncios ni usa herramientas de analítica.
+- Las aplicaciones PWA pueden incluir anuncios internos para apoyar su mantenimiento y desarrollo.
 - La política de privacidad cubre el sitio web, no las futuras aplicaciones.
 - Antes de anunciar una aplicación, añade sus enlaces confirmados y actualiza sus avisos de privacidad y términos si corresponde.

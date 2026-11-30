@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARKHEON — Proyecto Individual en Desarrollo</title>
-  <meta name="description" content="ARKHEON es un proyecto individual en desarrollo creando aplicaciones gratuitas como DuleDat y Ukke." />
+  <title>ARKHEON — Aplicaciones independientes en desarrollo</title>
+  <meta name="description" content="ARKHEON es un proyecto independiente. DuleDat y Ukke están en desarrollo; aquí compartiremos novedades sobre su disponibilidad." />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#050507" />
   <meta name="color-scheme" content="dark" />
@@ -15,13 +15,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="ARKHEON" />
-  <meta property="og:title" content="ARKHEON — Proyecto Individual en Desarrollo" />
-  <meta property="og:description" content="Un proyecto independiente que crea aplicaciones digitales gratuitas y útiles." />
+  <meta property="og:title" content="ARKHEON — Aplicaciones independientes en desarrollo" />
+  <meta property="og:description" content="DuleDat y Ukke están en desarrollo. Consulta aquí su estado y las novedades de ARKHEON." />
   <meta property="og:url" content="https://thearkheon.com/" />
   <meta property="og:image" content="https://thearkheon.com/assets/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ARKHEON — Proyecto Individual en Desarrollo" />
-  <meta name="twitter:description" content="Un proyecto independiente que crea aplicaciones digitales gratuitas y útiles." />
+  <meta name="twitter:title" content="ARKHEON — Aplicaciones independientes en desarrollo" />
+  <meta name="twitter:description" content="DuleDat y Ukke están en desarrollo. Consulta aquí su estado y las novedades de ARKHEON." />
   <meta name="twitter:image" content="https://thearkheon.com/assets/og-image.svg" />
 
   <!-- Tailwind CSS -->
@@ -214,20 +214,34 @@
       <!-- Center Anchors (Desktop) -->
       <div class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wider uppercase text-slate-400">
         <a href="#apps" class="hover:text-white transition-colors lang-fade" data-i18n="nav_apps">Aplicaciones</a>
-        <a href="#vision" class="hover:text-white transition-colors lang-fade" data-i18n="nav_vision">Visión y Apoyo</a>
+        <a href="#vision" class="hover:text-white transition-colors lang-fade" data-i18n="nav_vision">Visión</a>
         <a href="#contact" class="hover:text-white transition-colors lang-fade" data-i18n="nav_contact">Contacto</a>
       </div>
 
       <!-- Language Switcher Toggle -->
-      <div class="flex items-center gap-1 p-1 rounded-xl bg-black/60 border border-white/10" role="group" aria-label="Language selector">
-        <button id="btn-es" onclick="setLanguage('es')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm">
+      <div id="language-selector" class="flex items-center gap-1 p-1 rounded-xl bg-black/60 border border-white/10" role="group" aria-label="Selector de idioma">
+        <button id="btn-es" type="button" aria-pressed="true" onclick="setLanguage('es')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm">
           ES
         </button>
-        <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 text-slate-400 hover:text-white border border-transparent">
+        <button id="btn-en" type="button" aria-pressed="false" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 text-slate-400 hover:text-white border border-transparent">
           EN
         </button>
       </div>
+
+      <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 flex items-center justify-center" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú" onclick="toggleMobileMenu()">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
     </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-[#090b10]/95 backdrop-blur-xl border border-white/[0.08] p-3 shadow-2xl shadow-black/60">
+      <nav class="flex flex-col" aria-label="Navegación móvil">
+        <a href="#apps" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm text-slate-300 hover:text-white hover:bg-white/[0.05] lang-fade" data-i18n="nav_apps">Aplicaciones</a>
+        <a href="#vision" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm text-slate-300 hover:text-white hover:bg-white/[0.05] lang-fade" data-i18n="nav_vision">Visión</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm text-slate-300 hover:text-white hover:bg-white/[0.05] lang-fade" data-i18n="nav_contact">Contacto</a>
+      </nav>
+    </div>
   </header>
 
   <!-- Main Content -->
@@ -319,11 +333,11 @@
 
         <!-- Mysterious & Direct Tagline -->
         <p class="text-base sm:text-xl text-slate-300 max-w-2xl leading-relaxed font-light mb-4 lang-fade" data-i18n="hero_subtitle">
-          Desde las sombras del código nace una iniciativa independiente dedicada a crear herramientas digitales libres, útiles y gratuitas para todos.
+          Una iniciativa independiente dedicada a crear herramientas digitales útiles y accesibles.
         </p>
 
         <p class="text-xs sm:text-sm text-slate-400/90 max-w-xl leading-relaxed mb-10 lang-fade" data-i18n="hero_note">
-          Creado y desarrollado de forma individual. Todas las aplicaciones son y serán siempre gratuitas.
+          DuleDat y Ukke siguen en desarrollo y todavía no están disponibles públicamente.
         </p>
 
         <!-- Primary Action Buttons -->
@@ -343,7 +357,7 @@
     </section>
 
     <!-- APPS SECTION -->
-    <section id="apps" class="py-20 sm:py-28 px-4 sm:px-6">
+    <section id="apps" class="scroll-mt-28 py-20 sm:py-28 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
 
         <!-- Section Header -->
@@ -355,7 +369,7 @@
             Aplicaciones de ARKHEON
           </h2>
           <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto lang-fade" data-i18n="apps_desc">
-            Actualmente disponibles en formato web instalable (PWA) y próximamente en Google Play Store. Sin costos ocultos ni suscripciones.
+            DuleDat y Ukke están en desarrollo. Publicaremos aquí sus enlaces y disponibilidad cuando estén listas.
           </p>
         </div>
 
@@ -367,12 +381,12 @@
             <div>
               <!-- Top Status Row -->
               <div class="flex items-center justify-between gap-2 mb-6">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span class="lang-fade" data-i18n="duledat_status">Disponible • PWA</span>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  <span class="lang-fade" data-i18n="duledat_status">En preparación</span>
                 </span>
-                <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_free">
-                  100% Gratis
+                <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_no_ads">
+                  Sin anuncios
                 </span>
               </div>
 
@@ -391,23 +405,24 @@
 
               <!-- Description -->
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="duledat_desc">
-                Aplicación educativa trilingüe (Dulegaya, Español e Inglés) diseñada para aprender y explorar el idioma Dulegaya de forma clara y accesible.
+                Aplicación educativa en preparación para aprender y explorar el idioma Dulegaya con contenidos en Dulegaya, Español e Inglés.
               </p>
             </div>
 
             <!-- Bottom Platform Metadata -->
             <div class="pt-5 border-t border-white/[0.07] space-y-2.5">
               <div class="flex items-center gap-2 text-xs text-slate-300">
-                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11v5m0-8h.01"/>
                 </svg>
-                <span class="lang-fade" data-i18n="duledat_pwa">Disponible hoy como App Web (PWA)</span>
+                <span class="lang-fade" data-i18n="duledat_public_status">Aún no está disponible públicamente</span>
               </div>
               <div class="flex items-center gap-2 text-xs text-slate-400">
                 <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
-                <span class="lang-fade" data-i18n="playstore_soon">Pronto en Google Play Store</span>
+                <span class="lang-fade" data-i18n="duledat_release">Sin fecha de lanzamiento anunciada</span>
               </div>
             </div>
           </article>
@@ -421,8 +436,8 @@
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                   <span class="lang-fade" data-i18n="ukke_status">En Desarrollo</span>
                 </span>
-                <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_free">
-                  100% Gratis
+                <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_no_ads">
+                  Sin anuncios
                 </span>
               </div>
 
@@ -441,7 +456,7 @@
 
               <!-- Description -->
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="ukke_desc">
-                Aplicación en desarrollo para compartir tus paquetes de datos de forma ilimitada con tus amigos y familiares cuando más lo necesiten.
+                Aplicación en desarrollo centrada en facilitar la conexión compartida con amigos y familiares. Sus funciones finales se anunciarán cuando esté lista.
               </p>
             </div>
 
@@ -457,7 +472,7 @@
                 <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
-                <span class="lang-fade" data-i18n="ukke_release">Será PWA y llegará a Play Store</span>
+                <span class="lang-fade" data-i18n="ukke_release">Sin fecha de lanzamiento anunciada</span>
               </div>
             </div>
           </article>
@@ -469,10 +484,10 @@
               <div class="flex items-center justify-between gap-2 mb-6">
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-300 border border-white/15">
                   <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                  <span class="lang-fade" data-i18n="future_status">Próximamente</span>
+                  <span class="lang-fade" data-i18n="future_status">En exploración</span>
                 </span>
-                <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_free">
-                  100% Gratis
+                <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_no_ads">
+                  Sin anuncios
                 </span>
               </div>
 
@@ -484,14 +499,14 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="font-display text-xl font-bold text-white tracking-wide lang-fade" data-i18n="future_title">Más Apps Vendrán</h3>
-                  <p class="text-xs text-slate-400 font-medium lang-fade" data-i18n="future_tag">En Construcción Silenciosa</p>
+                  <h3 class="font-display text-xl font-bold text-white tracking-wide lang-fade" data-i18n="future_title">Otras ideas</h3>
+                  <p class="text-xs text-slate-400 font-medium lang-fade" data-i18n="future_tag">En evaluación</p>
                 </div>
               </div>
 
               <!-- Description -->
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="future_desc">
-                Nuevas herramientas y aplicaciones están siendo diseñadas paso a paso. Cada creación mantendrá la misma esencia: utilidad real y acceso libre.
+                Otras ideas de herramientas digitales están en evaluación. Compartiremos novedades si avanzan a desarrollo.
               </p>
             </div>
 
@@ -501,7 +516,7 @@
                 <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>
-                <span class="lang-fade" data-i18n="future_note">Primero en PWA, luego en Play Store</span>
+                <span class="lang-fade" data-i18n="future_note">Sin fecha de lanzamiento anunciada</span>
               </div>
             </div>
           </article>
@@ -511,7 +526,7 @@
     </section>
 
     <!-- VISION & SUSTAINABILITY SECTION -->
-    <section id="vision" class="py-20 sm:py-24 px-4 sm:px-6">
+    <section id="vision" class="scroll-mt-28 py-20 sm:py-24 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
         <div class="spotlight-card rounded-3xl p-8 sm:p-12 reveal">
           <div class="max-w-3xl mb-10">
@@ -519,10 +534,10 @@
               Principios Claros
             </span>
             <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-wide mb-4 lang-fade" data-i18n="vision_title">
-              Un Proyecto Individual, Libre y Transparente
+              Un Proyecto Independiente y Transparente
             </h2>
             <p class="text-sm sm:text-base text-slate-300 leading-relaxed lang-fade" data-i18n="vision_intro">
-              ARKHEON no es una empresa ni una organización. Es el trabajo independiente de una sola persona construyendo aplicaciones gratuitas para que cualquiera pueda usarlas sin barreras.
+              ARKHEON no es una empresa ni una organización. Es el trabajo independiente de una sola persona creando herramientas digitales útiles y accesibles.
             </p>
           </div>
 
@@ -536,9 +551,9 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
               </div>
-              <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar1_title">Siempre Gratuitas</h3>
+              <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar1_title">Estado de los proyectos</h3>
               <p class="text-xs sm:text-sm text-slate-400 leading-relaxed lang-fade" data-i18n="pillar1_desc">
-                Todas las aplicaciones de ARKHEON son y serán completamente gratis. Actualmente funcionan como PWA y pronto llegarán a Google Play Store.
+                DuleDat y Ukke siguen en desarrollo. Aún no se han anunciado precios ni fechas de lanzamiento.
               </p>
             </div>
 
@@ -549,9 +564,9 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                 </svg>
               </div>
-              <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar2_title">Sostenibilidad Honesta</h3>
+              <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar2_title">Sin anuncios</h3>
               <p class="text-xs sm:text-sm text-slate-400 leading-relaxed lang-fade" data-i18n="pillar2_desc">
-                El proyecto se mantendrá únicamente mediante anuncios discretos y apoyos voluntarios de quienes valoren estas herramientas.
+                ARKHEON no mostrará anuncios en este sitio ni en sus aplicaciones.
               </p>
             </div>
 
@@ -562,9 +577,9 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
               </div>
-              <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar3_title">Sin Pruebas Anticipadas</h3>
+              <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar3_title">Novedades verificadas</h3>
               <p class="text-xs sm:text-sm text-slate-400 leading-relaxed lang-fade" data-i18n="pillar3_desc">
-                Los proyectos en desarrollo no se pueden probar por adelantado. Cada app se publica únicamente cuando está lista para funcionar bien.
+                Compartiremos información de cada aplicación cuando su disponibilidad y funciones estén confirmadas.
               </p>
             </div>
 
@@ -574,16 +589,16 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6">
+    <section id="contact" class="scroll-mt-28 py-20 sm:py-28 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto text-center reveal">
         <span class="text-xs font-semibold tracking-[0.25em] uppercase text-sky-400 block mb-3 lang-fade" data-i18n="contact_kicker">
           Conexión Directa
         </span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide mb-4 lang-fade" data-i18n="contact_title">
-          Contacto y Apoyo Voluntario
+          Contacto y sugerencias
         </h2>
         <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mb-10 lang-fade" data-i18n="contact_desc">
-          Si deseas enviar sugerencias, compartir ideas o brindar apoyo voluntario al proyecto, puedes escribir directamente al correo oficial.
+          Para enviar preguntas, sugerencias o comentarios sobre ARKHEON, puedes escribir al correo de contacto.
         </p>
 
         <!-- Email Box -->
@@ -635,7 +650,7 @@
       </div>
 
       <p class="text-xs text-slate-400 lang-fade" data-i18n="footer_note">
-        Proyecto individual en desarrollo • Aplicaciones gratuitas • Sostenido por anuncios y apoyos voluntarios.
+        Proyecto independiente • Sin anuncios • DuleDat y Ukke en desarrollo.
       </p>
       <nav class="flex items-center gap-4 text-xs" aria-label="Enlaces legales">
         <a href="/privacy.html" class="text-slate-400 hover:text-sky-300 transition-colors">Privacidad</a>
@@ -660,108 +675,147 @@
     const translations = {
       es: {
         nav_apps: "Aplicaciones",
-        nav_vision: "Visión y Apoyo",
+        nav_vision: "Visión",
         nav_contact: "Contacto",
+        language_selector: "Selector de idioma",
+        menu_open: "Abrir menú",
+        menu_close: "Cerrar menú",
         hero_badge: "Proyecto Individual en Desarrollo",
-        hero_subtitle: "Desde las sombras del código nace una iniciativa independiente dedicada a crear herramientas digitales libres, útiles y gratuitas para todos.",
-        hero_note: "Creado y desarrollado de forma individual. Todas las aplicaciones son y serán siempre gratuitas.",
+        hero_subtitle: "Una iniciativa independiente dedicada a crear herramientas digitales útiles y accesibles.",
+        hero_note: "DuleDat y Ukke siguen en desarrollo y todavía no están disponibles públicamente.",
         hero_cta_apps: "Explorar Aplicaciones",
         hero_cta_vision: "Sobre el Proyecto",
         apps_kicker: "Ecosistema",
         apps_title: "Aplicaciones de ARKHEON",
-        apps_desc: "Actualmente disponibles en formato web instalable (PWA) y próximamente en Google Play Store. Sin costos ocultos ni suscripciones.",
-        badge_free: "100% Gratis",
-        duledat_status: "Disponible • PWA",
+        apps_desc: "DuleDat y Ukke están en desarrollo. Publicaremos aquí sus enlaces y disponibilidad cuando estén listas.",
+        badge_no_ads: "Sin anuncios",
+        duledat_status: "En preparación",
         duledat_tag: "Educación Trilingüe",
-        duledat_desc: "Aplicación educativa trilingüe (Dulegaya, Español e Inglés) diseñada para aprender y explorar el idioma Dulegaya de forma clara y accesible.",
-        duledat_pwa: "Disponible hoy como App Web (PWA)",
-        playstore_soon: "Pronto en Google Play Store",
+        duledat_desc: "Aplicación educativa en preparación para aprender y explorar el idioma Dulegaya con contenidos en Dulegaya, Español e Inglés.",
+        duledat_public_status: "Aún no está disponible públicamente",
+        duledat_release: "Sin fecha de lanzamiento anunciada",
         ukke_status: "En Desarrollo",
         ukke_tag: "Conexión Compartida",
-        ukke_desc: "Aplicación en desarrollo para compartir tus paquetes de datos de forma ilimitada con tus amigos y familiares cuando más lo necesiten.",
+        ukke_desc: "Aplicación en desarrollo centrada en facilitar la conexión compartida con amigos y familiares. Sus funciones finales se anunciarán cuando esté lista.",
         no_early_test: "Sin pruebas anticipadas por ahora",
-        ukke_release: "Será PWA y llegará a Play Store",
-        future_status: "Próximamente",
-        future_title: "Más Apps Vendrán",
-        future_tag: "En Construcción Silenciosa",
-        future_desc: "Nuevas herramientas y aplicaciones están siendo diseñadas paso a paso. Cada creación mantendrá la misma esencia: utilidad real y acceso libre.",
-        future_note: "Primero en PWA, luego en Play Store",
+        ukke_release: "Sin fecha de lanzamiento anunciada",
+        future_status: "En exploración",
+        future_title: "Otras ideas",
+        future_tag: "En evaluación",
+        future_desc: "Otras ideas de herramientas digitales están en evaluación. Compartiremos novedades si avanzan a desarrollo.",
+        future_note: "Sin fecha de lanzamiento anunciada",
         vision_kicker: "Principios Claros",
-        vision_title: "Un Proyecto Individual, Libre y Transparente",
-        vision_intro: "ARKHEON no es una empresa ni una organización. Es el trabajo independiente de una sola persona construyendo aplicaciones gratuitas para que cualquiera pueda usarlas sin barreras.",
-        pillar1_title: "Siempre Gratuitas",
-        pillar1_desc: "Todas las aplicaciones de ARKHEON son y serán completamente gratis. Actualmente funcionan como PWA y pronto llegarán a Google Play Store.",
-        pillar2_title: "Sostenibilidad Honesta",
-        pillar2_desc: "El proyecto se mantendrá únicamente mediante anuncios discretos y apoyos voluntarios de quienes valoren estas herramientas.",
-        pillar3_title: "Sin Pruebas Anticipadas",
-        pillar3_desc: "Los proyectos en desarrollo no se pueden probar por adelantado. Cada app se publica únicamente cuando está lista para funcionar bien.",
+        vision_title: "Un Proyecto Independiente y Transparente",
+        vision_intro: "ARKHEON no es una empresa ni una organización. Es el trabajo independiente de una sola persona creando herramientas digitales útiles y accesibles.",
+        pillar1_title: "Estado de los proyectos",
+        pillar1_desc: "DuleDat y Ukke siguen en desarrollo. Aún no se han anunciado precios ni fechas de lanzamiento.",
+        pillar2_title: "Sin anuncios",
+        pillar2_desc: "ARKHEON no mostrará anuncios en este sitio ni en sus aplicaciones.",
+        pillar3_title: "Novedades verificadas",
+        pillar3_desc: "Compartiremos información de cada aplicación cuando su disponibilidad y funciones estén confirmadas.",
         contact_kicker: "Conexión Directa",
-        contact_title: "Contacto y Apoyo Voluntario",
-        contact_desc: "Si deseas enviar sugerencias, compartir ideas o brindar apoyo voluntario al proyecto, puedes escribir directamente al correo oficial.",
+        contact_title: "Contacto y sugerencias",
+        contact_desc: "Para enviar preguntas, sugerencias o comentarios sobre ARKHEON, puedes escribir al correo de contacto.",
         contact_label: "Correo Directo",
         btn_copy: "Copiar",
         btn_send: "Escribir",
-        footer_note: "Proyecto individual en desarrollo • Aplicaciones gratuitas • Sostenido por anuncios y apoyos voluntarios.",
-        toast_copied: "Correo copiado: misterkattos67@gmail.com"
+        footer_note: "Proyecto independiente • Sin anuncios • DuleDat y Ukke en desarrollo.",
+        toast_copied: "Correo copiado: misterkattos67@gmail.com",
+        toast_copy_failed: "No se pudo copiar. Selecciona el correo y cópialo manualmente."
       },
       en: {
         nav_apps: "Apps",
-        nav_vision: "Vision & Support",
+        nav_vision: "Vision",
         nav_contact: "Contact",
+        language_selector: "Language selector",
+        menu_open: "Open menu",
+        menu_close: "Close menu",
         hero_badge: "Solo Project in Development",
-        hero_subtitle: "From the shadows of code rises an independent effort dedicated to building free, useful, and accessible digital tools for everyone.",
-        hero_note: "Created and developed independently by one person. All apps are and will always remain free.",
+        hero_subtitle: "An independent project focused on building useful and accessible digital tools.",
+        hero_note: "DuleDat and Ukke are in development and are not publicly available yet.",
         hero_cta_apps: "Explore Apps",
         hero_cta_vision: "About the Project",
         apps_kicker: "Ecosystem",
         apps_title: "ARKHEON Applications",
-        apps_desc: "Currently available as installable Progressive Web Apps (PWA) and coming soon to Google Play Store. No hidden fees or subscriptions.",
-        badge_free: "100% Free",
-        duledat_status: "Available • PWA",
+        apps_desc: "DuleDat and Ukke are in development. Their links and availability will be shared here when they are ready.",
+        badge_no_ads: "No ads",
+        duledat_status: "In preparation",
         duledat_tag: "Trilingual Education",
-        duledat_desc: "Trilingual educational app (Dulegaya, Spanish, and English) built to learn and explore the Dulegaya language in a clear and approachable way.",
-        duledat_pwa: "Available today as a Web App (PWA)",
-        playstore_soon: "Coming soon to Google Play Store",
+        duledat_desc: "An educational app in preparation to help people learn and explore Dulegaya with content in Dulegaya, Spanish, and English.",
+        duledat_public_status: "Not publicly available yet",
+        duledat_release: "No release date announced",
         ukke_status: "In Development",
         ukke_tag: "Shared Connection",
-        ukke_desc: "App currently in development to share your mobile data packages unlimitedly with your friends and family whenever they need it.",
+        ukke_desc: "An app in development focused on making it easier to share connectivity with friends and family. Its final features will be announced when it is ready.",
         no_early_test: "No early testing available yet",
-        ukke_release: "Will launch as PWA & on Play Store",
-        future_status: "Coming Soon",
-        future_title: "More Apps Coming",
-        future_tag: "Quietly Being Built",
-        future_desc: "New tools and applications are being crafted step by step. Every creation will keep the same essence: real usefulness and free access.",
-        future_note: "First as PWA, then on Play Store",
+        ukke_release: "No release date announced",
+        future_status: "Exploring ideas",
+        future_title: "Other ideas",
+        future_tag: "Under consideration",
+        future_desc: "Other digital tool ideas are being evaluated. We will share updates if they move into development.",
+        future_note: "No release date announced",
         vision_kicker: "Clear Principles",
-        vision_title: "An Independent, Free, and Transparent Project",
-        vision_intro: "ARKHEON is not a company or an organization. It is the independent work of a single person building free apps so anyone can use them without barriers.",
-        pillar1_title: "Always Free",
-        pillar1_desc: "All ARKHEON apps are and will remain completely free. They currently run as PWAs and will soon arrive on Google Play Store.",
-        pillar2_title: "Honest Sustainability",
-        pillar2_desc: "The project will sustain itself solely through unobtrusive ads and voluntary support from those who value these tools.",
-        pillar3_title: "No Early Testing",
-        pillar3_desc: "Projects in development cannot be tested early. Each app is released only when it is ready to work reliably.",
+        vision_title: "An Independent and Transparent Project",
+        vision_intro: "ARKHEON is not a company or an organization. It is the independent work of one person building useful and accessible digital tools.",
+        pillar1_title: "Project status",
+        pillar1_desc: "DuleDat and Ukke are in development. No prices or release dates have been announced yet.",
+        pillar2_title: "No ads",
+        pillar2_desc: "ARKHEON will not display ads on this website or in its apps.",
+        pillar3_title: "Confirmed updates",
+        pillar3_desc: "Information about each app will be shared once its availability and features are confirmed.",
         contact_kicker: "Direct Connection",
-        contact_title: "Contact & Voluntary Support",
-        contact_desc: "If you wish to send suggestions, share ideas, or offer voluntary support to the project, feel free to reach out directly via email.",
+        contact_title: "Contact and feedback",
+        contact_desc: "For questions, suggestions, or feedback about ARKHEON, you can email the contact address.",
         contact_label: "Direct Email",
         btn_copy: "Copy",
         btn_send: "Email",
-        footer_note: "Independent solo project in development • Free apps • Sustained by ads and voluntary support.",
-        toast_copied: "Email copied: misterkattos67@gmail.com"
+        footer_note: "Independent project • No ads • DuleDat and Ukke in development.",
+        toast_copied: "Email copied: misterkattos67@gmail.com",
+        toast_copy_failed: "Could not copy. Select the email and copy it manually."
       }
     };
 
     let currentLang = 'es';
 
+    function updateMobileMenuLabel() {
+      const menuToggle = document.getElementById('menu-toggle');
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-label', translations[currentLang][isOpen ? 'menu_close' : 'menu_open']);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuToggle = document.getElementById('menu-toggle');
+      const isOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menu.classList.toggle('hidden', !isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      updateMobileMenuLabel();
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuToggle = document.getElementById('menu-toggle');
+      menu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      updateMobileMenuLabel();
+    }
+
     function setLanguage(lang) {
       if (lang === currentLang) return;
       currentLang = lang;
       document.documentElement.lang = lang;
+      try {
+        localStorage.setItem('arkheon-language', lang);
+      } catch (error) {
+        console.error('Could not save the selected language.', error);
+      }
 
       // Update Toggle Buttons UI
       const btnEs = document.getElementById('btn-es');
       const btnEn = document.getElementById('btn-en');
+      document.getElementById('language-selector').setAttribute('aria-label', translations[lang].language_selector);
+      btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+      btnEn.setAttribute('aria-pressed', String(lang === 'en'));
 
       if (lang === 'es') {
         btnEs.className = "px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm";
@@ -770,6 +824,7 @@
         btnEn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm";
         btnEs.className = "px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 text-slate-400 hover:text-white border border-transparent";
       }
+      updateMobileMenuLabel();
 
       // Smooth kinetic fade out/in
       document.body.classList.add('lang-switching');
@@ -784,22 +839,54 @@
       }, 180);
     }
 
+    let savedLanguage = 'es';
+    try {
+      savedLanguage = localStorage.getItem('arkheon-language') || 'es';
+    } catch (error) {
+      console.error('Could not read the saved language.', error);
+    }
+    if (savedLanguage === 'en') setLanguage('en');
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMobileMenu();
+    });
+
     // ==========================================
     // 2. CLIPBOARD COPY & TOAST NOTIFICATION
     // ==========================================
     function copyEmail() {
       const email = "misterkattos67@gmail.com";
-      const tempInput = document.createElement("input");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast(translations[currentLang].toast_copied);
+        }).catch(error => {
+          console.error('Could not copy the contact email with the Clipboard API.', error);
+          copyEmailFallback(email);
+        });
+        return;
+      }
+
+      copyEmailFallback(email);
+    }
+
+    function copyEmailFallback(email) {
+      const tempInput = document.createElement("textarea");
       tempInput.value = email;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
       document.body.appendChild(tempInput);
       tempInput.select();
+
+      let copied = false;
       try {
-        document.execCommand("copy");
-        showToast(translations[currentLang].toast_copied);
-      } catch (err) {
-        showToast(email);
+        copied = document.execCommand("copy");
+      } catch (error) {
+        console.error('Could not copy the contact email with the fallback method.', error);
       }
+
       document.body.removeChild(tempInput);
+      showToast(copied ? translations[currentLang].toast_copied : translations[currentLang].toast_copy_failed);
     }
 
     let toastTimeout;
@@ -892,7 +979,7 @@
             const dx = mouse.x - this.x;
             const dy = mouse.y - this.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
+                if (dist > 0 && dist < mouse.radius) {
               const force = (mouse.radius - dist) / mouse.radius;
               this.x -= (dx / dist) * force * 0.6;
               this.y -= (dy / dist) * force * 0.6;
@@ -949,6 +1036,14 @@
       resizeCanvas();
       animate();
     };
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(error => {
+          console.error('Service worker registration failed.', error);
+        });
+      });
+    }
   </script>
 </body>
 </html>

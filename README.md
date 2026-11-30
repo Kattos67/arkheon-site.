@@ -4,8 +4,9 @@ Sitio estático bilingüe de ARKHEON. El código se guarda en GitHub y Cloudflar
 
 ## Contenido
 
-- Página principal bilingüe ES/EN
-- Manifest y service worker
+- Página principal bilingüe ES/EN con navegación móvil
+- Preferencia de idioma guardada en el navegador
+- Manifest y service worker para carga y acceso sin conexión
 - Favicon e imagen Open Graph SVG
 - Robots, sitemap y página 404
 - Políticas de privacidad y términos
@@ -33,12 +34,10 @@ No configures GitHub Pages para este repositorio: el alojamiento y el dominio lo
 
 El proyecto no requiere compilación ni dependencias de Node.js. El sitio carga Tailwind CSS y Google Fonts desde sus CDN, por lo que esas funciones requieren conexión a Internet.
 
-## Antes y después de publicar
+## Estado público
 
-- [ ] URL pública real de DuleDat.
-- [ ] URL pública de Google Play para DuleDat.
-- [ ] URL pública real de Ukke cuando se lance.
-- [ ] Verificar los enlaces, el contenido y las políticas antes de hacer público el repositorio.
-- [ ] Confirmar en Cloudflare Pages que el dominio personalizado y HTTPS funcionan.
-- [ ] Probar la página de inicio, los enlaces legales, `robots.txt` y el sitemap en el dominio publicado.
-- [ ] Ejecutar Lighthouse en móvil y escritorio.
+- DuleDat: todavía no está publicado; no hay fecha ni enlace público.
+- Ukke: en desarrollo; no hay fecha de lanzamiento anunciada.
+- El sitio no muestra anuncios ni usa herramientas de analítica.
+- La política de privacidad cubre el sitio web, no las futuras aplicaciones.
+- Antes de anunciar una aplicación, añade sus enlaces confirmados y actualiza sus avisos de privacidad y términos si corresponde.

@@ -1,4 +1,4 @@
-const CACHE = "arkheon-v2";
+const CACHE = "arkheon-v1";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -23,35 +23,13 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (event.request.method !== "GET") return;
 
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(request);
-      if (response.ok) {
-        try {
-          const cache = await caches.open(CACHE);
-          await cache.put(request, response.clone());
-        } catch (error) {
-          console.error("Could not cache response:", request.url, error);
-        }
-      }
+  event.respondWith(
+    fetch(event.request).then(response => {
+      const copy = response.clone();
+      caches.open(CACHE).then(cache => cache.put(event.request, copy));
       return response;
-    } catch (error) {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-
-      if (request.mode === "navigate") {
-        const homePage = await caches.match("/index.html");
-        if (homePage) return homePage;
-      }
-
-      return new Response("Offline", {
-        status: 503,
-        statusText: "Service Unavailable",
-        headers: { "Content-Type": "text/plain; charset=utf-8" }
-      });
-    }
-  })());
+    }).catch(() => caches.match(event.request).then(cached => cached || caches.match("/index.html")))
+  );
 });

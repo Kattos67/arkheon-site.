@@ -1,7 +1,7 @@
 {
   "name": "ARKHEON",
   "short_name": "ARKHEON",
-  "description": "Sitio oficial de ARKHEON y novedades de sus aplicaciones.",
+  "description": "Herramientas digitales libres y gratuitas.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

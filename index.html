@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARKHEON — DuleDat, Ukke y Namaked</title>
   <meta name="description" content="DuleDat está disponible como PWA; Ukke y Namaked, un himnario trilingüe, están en desarrollo en ARKHEON." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/ARKHEON-32.png" />
+  <link rel="apple-touch-icon" href="/assets/ARKHEON-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 
   <!-- Google AdSense - ARKHEON -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2599103927655304" crossorigin="anonymous"></script>
@@ -35,13 +39,6 @@
           },
           animation: {
             'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 7s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            }
           }
         }
       }
@@ -72,30 +69,25 @@
       background: #38bdf8;
     }
 
-    /* Monolithic Logo Stroke Animation */
-    .logo-stroke {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawStroke 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .logo-stroke-delay {
-      stroke-dasharray: 240;
-      stroke-dashoffset: 240;
-      animation: drawStroke 2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
-    }
-    .logo-core-glow {
-      opacity: 0;
-      animation: fadeInCore 1.5s ease-out 1.2s forwards;
+    .official-logo-animated {
+      animation: logo-breathe 5s ease-in-out infinite;
+      transform-origin: center;
     }
 
-    @keyframes drawStroke {
-      to {
-        stroke-dashoffset: 0;
+    @keyframes logo-breathe {
+      0%, 100% {
+        transform: scale(0.985);
+        filter: brightness(0.92);
+      }
+      50% {
+        transform: scale(1.035);
+        filter: brightness(1.12);
       }
     }
-    @keyframes fadeInCore {
-      to {
-        opacity: 1;
+
+    @media (prefers-reduced-motion: reduce) {
+      .official-logo-animated {
+        animation: none;
       }
     }
 
@@ -179,17 +171,7 @@
       <!-- Brand Identity -->
       <a href="#top" class="flex items-center gap-3 group focus:outline-none">
         <div class="relative w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.03] border border-white/10 group-hover:border-sky-400/50 transition-colors duration-300">
-          <!-- Monolithic 'A' Icon -->
-          <svg viewBox="0 0 100 100" class="w-5 h-5 text-white group-hover:scale-110 transition-transform duration-300" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M50 12L16 86H31L50 42L69 86H84L50 12Z" fill="url(#headerGrad)"/>
-            <path d="M35 67H65L59 77H41L35 67Z" fill="#38bdf8"/>
-            <defs>
-              <linearGradient id="headerGrad" x1="50" y1="12" x2="50" y2="86" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFFFFF"/>
-                <stop offset="1" stop-color="#94A3B8"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img src="/assets/ARKHEON.jpg" alt="" class="w-7 h-7 object-contain mix-blend-screen">
         </div>
         <span class="font-display font-bold tracking-[0.22em] text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">
           ARKHEON
@@ -245,67 +227,12 @@
         </div>
 
         <!-- Monumental Animated 'A' Emblem -->
-        <div class="relative w-36 h-36 sm:w-44 sm:h-44 mb-8 flex items-center justify-center animate-float group cursor-pointer" id="hero-emblem" title="ARKHEON">
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 mb-8 flex items-center justify-center group" id="hero-emblem">
           <!-- Ambient Halo -->
           <div class="absolute inset-2 rounded-full bg-sky-500/15 blur-2xl group-hover:bg-sky-400/25 transition-all duration-700"></div>
           <div class="absolute inset-6 rounded-full bg-amber-400/10 blur-xl group-hover:bg-amber-400/20 transition-all duration-700"></div>
           
-          <!-- Geometric SVG Emblem -->
-          <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_28px_rgba(56,189,248,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Outer Sacred Hexagonal Frame -->
-            <polygon points="100,12 176,56 176,144 100,188 24,144 24,56" 
-                     stroke="rgba(255,255,255,0.12)" 
-                     stroke-width="1.5" 
-                     class="logo-stroke" />
-            
-            <!-- Inner Rotating Energy Ring -->
-            <circle cx="100" cy="100" r="68" 
-                    stroke="url(#ringGrad)" 
-                    stroke-width="1" 
-                    stroke-dasharray="6 6"
-                    class="origin-center animate-[spin_40s_linear_infinite]" />
-
-            <!-- Monolithic 'A' Outer Pillars -->
-            <path d="M100 30L42 158H66L100 80L134 158H158L100 30Z" 
-                  stroke="url(#monolithEdge)" 
-                  stroke-width="2.5" 
-                  fill="url(#monolithFill)"
-                  class="logo-stroke" />
-
-            <!-- Inner Obsidian Cutout & Apex Diamond -->
-            <polygon points="100,54 88,78 100,90 112,78" 
-                     fill="#38bdf8" 
-                     class="logo-core-glow" />
-
-            <!-- Floating Crossbar Bridge -->
-            <path d="M72 126H128L120 140H80L72 126Z" 
-                  fill="url(#bridgeGrad)" 
-                  stroke="rgba(234,179,8,0.45)" 
-                  stroke-width="1"
-                  class="logo-stroke-delay" />
-
-            <defs>
-              <linearGradient id="monolithFill" x1="100" y1="30" x2="100" y2="158" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1E293B" stop-opacity="0.9"/>
-                <stop offset="0.5" stop-color="#0F172A" stop-opacity="0.95"/>
-                <stop offset="1" stop-color="#050507" stop-opacity="0.98"/>
-              </linearGradient>
-              <linearGradient id="monolithEdge" x1="42" y1="30" x2="158" y2="158" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFFFFF"/>
-                <stop offset="0.5" stop-color="#38BDF8"/>
-                <stop offset="1" stop-color="#EAB308"/>
-              </linearGradient>
-              <linearGradient id="bridgeGrad" x1="72" y1="133" x2="128" y2="133" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38BDF8" stop-opacity="0.25"/>
-                <stop offset="0.5" stop-color="#38BDF8" stop-opacity="0.85"/>
-                <stop offset="1" stop-color="#EAB308" stop-opacity="0.35"/>
-              </linearGradient>
-              <linearGradient id="ringGrad" x1="32" y1="32" x2="168" y2="168" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38BDF8" stop-opacity="0.5"/>
-                <stop offset="1" stop-color="#EAB308" stop-opacity="0.2"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img src="/assets/ARKHEON.jpg" alt="Logotipo oficial de ARKHEON" class="official-logo-animated relative w-full h-full object-contain mix-blend-screen">
         </div>
 
         <!-- Main Title -->
@@ -626,10 +553,7 @@
   <footer class="relative z-10 border-t border-white/[0.07] bg-black/50 backdrop-blur-md py-10 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center gap-3">
-        <svg viewBox="0 0 100 100" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M50 12L16 86H31L50 42L69 86H84L50 12Z" fill="#E2E8F0"/>
-          <path d="M35 67H65L59 77H41L35 67Z" fill="#38BDF8"/>
-        </svg>
+        <img src="/assets/ARKHEON.jpg" alt="" class="w-5 h-5 object-contain mix-blend-screen">
         <span class="font-display font-bold tracking-[0.22em] text-sm text-white">ARKHEON</span>
       </div>
 

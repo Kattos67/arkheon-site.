@@ -1,8 +1,10 @@
 # ARKHEON
 
-DuleDat está disponible como PWA; Ukke sigue en desarrollo.
+DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.
 
-Sitio estático preparado para Cloudflare Pages y el dominio `thearkheon.com`.
+Sitio estático publicado en Cloudflare Pages bajo `thearkheon.com`.
+
+`index.html` es la fuente de publicación. `Downloads\arkheon-web.html` es una copia de vista previa y no actualiza el sitio en producción.
 
 ## Incluido
 
@@ -23,20 +25,15 @@ Abre la carpeta `arkheon-site` con Live Server de VS Code o cualquier servidor H
 ## Publicar en Cloudflare Pages
 
 1. Entra en Cloudflare con la cuenta que administra `thearkheon.com`.
-2. Abre **Workers & Pages** y crea una aplicación **Pages**.
-3. Usa **Direct Upload** para subir esta carpeta por primera vez.
-4. Como alternativa, conecta un repositorio.
-   - Framework: ninguno
-   - Build command: vacío
-   - Build output directory: `.`
-5. En **Custom domains**, añade `thearkheon.com` y `www.thearkheon.com`.
-6. Cloudflare emitirá y renovará HTTPS automáticamente.
+2. Abre **Workers & Pages** y selecciona el proyecto Pages que sirve el dominio actual; no crees otro proyecto.
+3. Publica el contenido de esta carpeta (`arkheon-site`) en el entorno de producción mediante **Direct Upload**. Mantén la configuración de dominios y DNS actual.
+4. Comprueba `https://thearkheon.com`, `https://www.thearkheon.com`, los enlaces de aplicaciones y el formulario de contacto después de cada publicación.
 
-No hay anuncios ni redes publicitarias configuradas.
+Si Pages está conectado a Git, publica los cambios desde la rama de producción configurada en ese proyecto en lugar de subirlos manualmente.
 
 ## Debes confirmar
 
-- [ ] Añadir el enlace oficial de acceso a DuleDat cuando se confirme.
+- [ ] Confirmar una URL de acceso funcional para DuleDat y añadirla al sitio.
 - [ ] URL pública de Google Play para DuleDat.
 - [ ] URL pública real de Ukke cuando se lance.
 - [ ] PNG PWA de 192×192 y 512×512.
@@ -44,5 +41,5 @@ No hay anuncios ni redes publicitarias configuradas.
 - [ ] Capturas y política propia de DuleDat.
 - [ ] Nombre legal o responsable que deba aparecer en las políticas.
 - [ ] Revisar textos legales si comienzas a recoger pagos o datos personales.
-- [ ] Subir el sitio y verificar dominio, HTTPS, sitemap y robots.
+- [ ] Publicar la versión actualizada desde esta carpeta y verificar dominio, HTTPS, sitemap y robots.
 - [ ] Ejecutar Lighthouse en móvil y escritorio.

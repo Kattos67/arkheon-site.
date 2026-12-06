@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARKHEON — DuleDat disponible y Ukke en desarrollo</title>
-  <meta name="description" content="DuleDat ya está disponible como PWA. Ukke sigue en desarrollo dentro del proyecto independiente ARKHEON." />
+  <title>ARKHEON — DuleDat, Ukke y Namaked</title>
+  <meta name="description" content="DuleDat está disponible como PWA; Ukke y Namaked, un himnario trilingüe, están en desarrollo en ARKHEON." />
 
   <!-- Google AdSense - ARKHEON -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2599103927655304" crossorigin="anonymous"></script>
@@ -203,6 +203,12 @@
         <a href="#contact" class="hover:text-white transition-colors lang-fade" data-i18n="nav_contact">Contacto</a>
       </div>
 
+      <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
       <!-- Language Switcher Toggle -->
       <div class="flex items-center gap-1 p-1 rounded-xl bg-black/60 border border-white/10" role="group" aria-label="Language selector">
         <button id="btn-es" onclick="setLanguage('es')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm">
@@ -212,6 +218,11 @@
           EN
         </button>
       </div>
+    </nav>
+    <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-[#090b10]/95 backdrop-blur-xl border border-white/[0.08] p-2 shadow-2xl shadow-black/60">
+      <a href="#apps" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white lang-fade" data-i18n="nav_apps">Aplicaciones</a>
+      <a href="#vision" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white lang-fade" data-i18n="nav_vision">Visión y Apoyo</a>
+      <a href="#contact" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white lang-fade" data-i18n="nav_contact">Contacto</a>
     </nav>
   </header>
 
@@ -229,7 +240,7 @@
             <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
           </span>
           <span class="text-xs font-medium tracking-[0.16em] uppercase text-slate-300 lang-fade" data-i18n="hero_badge">
-            Proyecto independiente • DuleDat disponible
+            Proyecto individual en desarrollo
           </span>
         </div>
 
@@ -308,7 +319,7 @@
         </p>
 
         <p class="text-xs sm:text-sm text-slate-400/90 max-w-xl leading-relaxed mb-10 lang-fade" data-i18n="hero_note">
-          DuleDat ya está disponible como PWA; Ukke sigue en desarrollo.
+          DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.
         </p>
 
         <!-- Primary Action Buttons -->
@@ -340,7 +351,7 @@
             Aplicaciones de ARKHEON
           </h2>
           <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto lang-fade" data-i18n="apps_desc">
-            DuleDat está disponible como PWA; el enlace oficial se añadirá pronto. Ukke sigue en desarrollo.
+            DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo. Sin costos ocultos ni suscripciones.
           </p>
         </div>
 
@@ -363,10 +374,8 @@
 
               <!-- App Icon + Name -->
               <div class="flex items-center gap-4 mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/20 to-emerald-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                  </svg>
+                <div class="w-12 h-12 rounded-2xl overflow-hidden bg-sky-500/10 border border-sky-400/30 shrink-0">
+                  <img src="/assets/DuleDat.webp" alt="DuleDat" class="w-full h-full object-cover">
                 </div>
                 <div>
                   <h3 class="font-display text-2xl font-bold text-white tracking-wide">DuleDat</h3>
@@ -378,6 +387,7 @@
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="duledat_desc">
                 Aplicación educativa trilingüe (Dulegaya, Español e Inglés) diseñada para aprender y explorar el idioma Dulegaya de forma clara y accesible.
               </p>
+
             </div>
 
             <!-- Bottom Platform Metadata -->
@@ -386,7 +396,7 @@
                 <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                <span class="lang-fade" data-i18n="duledat_pwa">Disponible como aplicación web instalable (PWA)</span>
+                <span class="lang-fade" data-i18n="duledat_pwa">Disponible hoy como App Web (PWA)</span>
               </div>
               <div class="flex items-center gap-2 text-xs text-slate-400">
                 <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -413,10 +423,8 @@
 
               <!-- App Icon + Name -->
               <div class="flex items-center gap-4 mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-sky-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
-                  </svg>
+                <div class="w-12 h-12 rounded-2xl overflow-hidden bg-amber-500/10 border border-amber-400/30 shrink-0">
+                  <img src="/assets/Ukke.webp" alt="Ukke" class="w-full h-full object-cover">
                 </div>
                 <div>
                   <h3 class="font-display text-2xl font-bold text-white tracking-wide">Ukke</h3>
@@ -426,7 +434,7 @@
 
               <!-- Description -->
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="ukke_desc">
-                Aplicación en desarrollo centrada en facilitar la conexión compartida con amigos y familiares. Sus funciones finales se anunciarán cuando esté lista.
+                Aplicación en desarrollo para compartir tus paquetes de datos de forma ilimitada con tus amigos y familiares cuando más lo necesiten.
               </p>
             </div>
 
@@ -447,14 +455,14 @@
             </div>
           </article>
 
-          <!-- CARD 3: Other ideas under consideration -->
+          <!-- CARD 3: Namaked (In Development) -->
           <article class="spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal" style="transition-delay: 240ms;">
             <div>
               <!-- Top Status Row -->
               <div class="flex items-center justify-between gap-2 mb-6">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-300 border border-white/15">
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                  <span class="lang-fade" data-i18n="future_status">En evaluación</span>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span class="lang-fade" data-i18n="namaked_status">En Desarrollo</span>
                 </span>
                 <span class="text-xs font-medium text-slate-400 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/5 lang-fade" data-i18n="badge_free">
                   100% Gratis
@@ -463,30 +471,34 @@
 
               <!-- App Icon + Name -->
               <div class="flex items-center gap-4 mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 shrink-0">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4v16m8-8H4"/>
-                  </svg>
+                <div class="w-12 h-12 rounded-2xl overflow-hidden bg-white/[0.04] border border-amber-400/30 shrink-0">
+                  <img src="/assets/Namaked.webp" alt="Namaked" class="w-full h-full object-cover">
                 </div>
                 <div>
-                  <h3 class="font-display text-xl font-bold text-white tracking-wide lang-fade" data-i18n="future_title">Otras ideas</h3>
-                  <p class="text-xs text-slate-400 font-medium lang-fade" data-i18n="future_tag">Detalles por confirmar</p>
+                  <h3 class="font-display text-2xl font-bold text-white tracking-wide">Namaked</h3>
+                  <p class="text-xs text-amber-300/90 font-medium lang-fade" data-i18n="namaked_tag">Himnario Trilingüe</p>
                 </div>
               </div>
 
               <!-- Description -->
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="future_desc">
-                Otras ideas de herramientas digitales están en evaluación. Compartiremos novedades si avanzan a desarrollo.
+              <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="namaked_desc">
+                Himnario trilingüe: Dulegaya, Español e Inglés. Disponible 100% offline e incluye buscador de letras de canciones por internet.
               </p>
             </div>
 
             <!-- Bottom Platform Metadata -->
             <div class="pt-5 border-t border-white/[0.07] space-y-2.5">
-              <div class="flex items-center gap-2 text-xs text-slate-400">
-                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              <div class="flex items-center gap-2 text-xs text-amber-300/90">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
-                <span class="lang-fade" data-i18n="future_note">Sin fecha anunciada</span>
+                <span class="lang-fade" data-i18n="no_early_test">Sin pruebas anticipadas por ahora</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-400">
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="lang-fade" data-i18n="namaked_release">Será PWA y llegará a Play Store</span>
               </div>
             </div>
           </article>
@@ -622,7 +634,7 @@
       </div>
 
       <p class="text-xs text-slate-400 lang-fade" data-i18n="footer_note">
-        DuleDat disponible • Ukke en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.
+        DuleDat disponible • Ukke y Namaked en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.
       </p>
     </div>
   </footer>
@@ -637,35 +649,37 @@
         nav_apps: "Aplicaciones",
         nav_vision: "Visión y Apoyo",
         nav_contact: "Contacto",
-        hero_badge: "Proyecto independiente • DuleDat disponible",
+        mobile_nav_label: "Navegación móvil",
+        mobile_menu_open: "Abrir menú de navegación",
+        mobile_menu_close: "Cerrar menú de navegación",
+        hero_badge: "Proyecto individual en desarrollo",
         hero_subtitle: "Desde las sombras del código nace una iniciativa independiente dedicada a crear herramientas digitales útiles y accesibles.",
-        hero_note: "DuleDat ya está disponible como PWA; Ukke sigue en desarrollo.",
+        hero_note: "DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.",
         hero_cta_apps: "Explorar Aplicaciones",
         hero_cta_vision: "Sobre el Proyecto",
         apps_kicker: "Ecosistema",
         apps_title: "Aplicaciones de ARKHEON",
-        apps_desc: "DuleDat está disponible como PWA; el enlace oficial se añadirá pronto. Ukke sigue en desarrollo.",
+        apps_desc: "DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo. Sin costos ocultos ni suscripciones.",
         badge_free: "100% Gratis",
         duledat_status: "Disponible • PWA",
         duledat_tag: "Educación Trilingüe",
         duledat_desc: "Aplicación educativa trilingüe (Dulegaya, Español e Inglés) diseñada para aprender y explorar el idioma Dulegaya de forma clara y accesible.",
-        duledat_pwa: "Disponible como aplicación web instalable (PWA)",
+        duledat_pwa: "Disponible hoy como App Web (PWA)",
         duledat_link_soon: "Enlace oficial de acceso próximamente",
         ukke_status: "En Desarrollo",
         ukke_tag: "Conexión Compartida",
-        ukke_desc: "Aplicación en desarrollo centrada en facilitar la conexión compartida con amigos y familiares. Sus funciones finales se anunciarán cuando esté lista.",
+        ukke_desc: "Aplicación en desarrollo para compartir tus paquetes de datos de forma ilimitada con tus amigos y familiares cuando más lo necesiten.",
         no_early_test: "Sin pruebas anticipadas por ahora",
-        ukke_release: "Sin fecha de lanzamiento anunciada",
-        future_status: "En evaluación",
-        future_title: "Otras ideas",
-        future_tag: "Detalles por confirmar",
-        future_desc: "Otras ideas de herramientas digitales están en evaluación. Compartiremos novedades si avanzan a desarrollo.",
-        future_note: "Sin fecha anunciada",
+        ukke_release: "Será PWA y llegará a Play Store",
+        namaked_status: "En Desarrollo",
+        namaked_tag: "Himnario Trilingüe",
+        namaked_desc: "Himnario trilingüe: Dulegaya, Español e Inglés. Disponible 100% offline e incluye buscador de letras de canciones por internet.",
+        namaked_release: "Será PWA y llegará a Play Store",
         vision_kicker: "Principios Claros",
         vision_title: "Un Proyecto Individual, Libre y Transparente",
         vision_intro: "ARKHEON no es una empresa ni una organización. Es el trabajo independiente de una sola persona construyendo aplicaciones gratuitas para que cualquiera pueda usarlas sin barreras.",
         pillar1_title: "Siempre Gratuitas",
-        pillar1_desc: "Las aplicaciones de ARKHEON son gratuitas. DuleDat está disponible como PWA; informaremos sobre otras plataformas cuando se confirme su disponibilidad.",
+        pillar1_desc: "Todas las aplicaciones de ARKHEON son y serán completamente gratis. DuleDat ya funciona como PWA; Ukke y Namaked están en desarrollo.",
         pillar2_title: "Sostenibilidad Honesta",
         pillar2_desc: "El proyecto se mantendrá únicamente mediante anuncios discretos y apoyos voluntarios de quienes valoren estas herramientas.",
         pillar3_title: "Sin Pruebas Anticipadas",
@@ -682,41 +696,43 @@
         contact_sending: "Enviando...",
         contact_success: "Mensaje enviado. Gracias; te responderé pronto.",
         contact_error: "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.",
-        footer_note: "DuleDat disponible • Ukke en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.",
+        footer_note: "DuleDat disponible • Ukke y Namaked en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.",
       },
       en: {
         nav_apps: "Apps",
         nav_vision: "Vision & Support",
         nav_contact: "Contact",
-        hero_badge: "Independent project • DuleDat available",
+        mobile_nav_label: "Mobile navigation",
+        mobile_menu_open: "Open navigation menu",
+        mobile_menu_close: "Close navigation menu",
+        hero_badge: "Solo project in development",
         hero_subtitle: "From the shadows of code rises an independent effort dedicated to building useful and accessible digital tools.",
-        hero_note: "DuleDat is available as a PWA; Ukke is still in development.",
+        hero_note: "DuleDat is available as a PWA; Ukke and Namaked are in development.",
         hero_cta_apps: "Explore Apps",
         hero_cta_vision: "About the Project",
         apps_kicker: "Ecosystem",
         apps_title: "ARKHEON Applications",
-        apps_desc: "DuleDat is available as a PWA; its official access link will be added soon. Ukke is still in development.",
+        apps_desc: "DuleDat is available as a PWA; Ukke and Namaked are in development. No hidden fees or subscriptions.",
         badge_free: "100% Free",
         duledat_status: "Available • PWA",
         duledat_tag: "Trilingual Education",
         duledat_desc: "Trilingual educational app (Dulegaya, Spanish, and English) built to learn and explore the Dulegaya language in a clear and approachable way.",
-        duledat_pwa: "Available as an installable web app (PWA)",
+        duledat_pwa: "Available today as a Web App (PWA)",
         duledat_link_soon: "Official access link coming soon",
         ukke_status: "In Development",
         ukke_tag: "Shared Connection",
-        ukke_desc: "An app in development focused on making it easier to share connectivity with friends and family. Its final features will be announced when it is ready.",
+        ukke_desc: "App currently in development to share your mobile data packages with friends and family whenever they need it.",
         no_early_test: "No early testing available yet",
-        ukke_release: "No release date announced",
-        future_status: "Exploring ideas",
-        future_title: "Other ideas",
-        future_tag: "Details to be confirmed",
-        future_desc: "Other digital tool ideas are under consideration. We will share updates if they move into development.",
-        future_note: "No release date announced",
+        ukke_release: "Will launch as a PWA and on Play Store",
+        namaked_status: "In Development",
+        namaked_tag: "Trilingual Hymnal",
+        namaked_desc: "A trilingual hymnbook in Dulegaya, Spanish, and English. Available 100% offline, with an online search for song lyrics.",
+        namaked_release: "Will launch as a PWA and on Play Store",
         vision_kicker: "Clear Principles",
         vision_title: "An Independent, Free, and Transparent Project",
         vision_intro: "ARKHEON is not a company or an organization. It is the independent work of a single person building free apps so anyone can use them without barriers.",
         pillar1_title: "Always Free",
-        pillar1_desc: "ARKHEON apps are free. DuleDat is available as a PWA; we will share updates about other platforms when confirmed.",
+        pillar1_desc: "Every ARKHEON app is and will always be completely free. DuleDat already works as a PWA; Ukke and Namaked are in development.",
         pillar2_title: "Honest Sustainability",
         pillar2_desc: "The project will sustain itself solely through unobtrusive ads and voluntary support from those who value these tools.",
         pillar3_title: "No Early Testing",
@@ -733,7 +749,7 @@
         contact_sending: "Sending...",
         contact_success: "Message sent. Thank you; I will reply soon.",
         contact_error: "The message could not be sent. Check your connection and try again.",
-        footer_note: "DuleDat available • Ukke in development • Free apps • In-app ads and voluntary support.",
+        footer_note: "DuleDat available • Ukke and Namaked in development • Free apps • In-app ads and voluntary support.",
       }
     };
 
@@ -756,6 +772,8 @@
         btnEs.className = "px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 text-slate-400 hover:text-white border border-transparent";
       }
 
+      setMobileMenuOpen(document.getElementById('mobile-menu-toggle').getAttribute('aria-expanded') === 'true');
+
       // Smooth kinetic fade out/in
       document.body.classList.add('lang-switching');
       setTimeout(() => {
@@ -768,6 +786,35 @@
         document.body.classList.remove('lang-switching');
       }, 180);
     }
+
+    function toggleMobileMenu() {
+      const isOpen = document.getElementById('mobile-menu-toggle').getAttribute('aria-expanded') === 'true';
+      setMobileMenuOpen(!isOpen);
+    }
+
+    function setMobileMenuOpen(isOpen) {
+      const button = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+
+      menu.classList.toggle('hidden', !isOpen);
+      menu.setAttribute('aria-label', translations[currentLang].mobile_nav_label);
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-label', translations[currentLang][isOpen ? 'mobile_menu_close' : 'mobile_menu_open']);
+      icon.setAttribute('d', isOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16');
+    }
+
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', event => {
+      const button = document.getElementById('mobile-menu-toggle');
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+        button.focus();
+      }
+    });
 
     // ==========================================
     // 2. CONTACT FORM SUBMISSION

@@ -38,7 +38,7 @@ AdSense está pausado en la página principal hasta configurar y verificar un CM
 
 ## Debes confirmar
 
-- [ ] Añadir el enlace oficial de acceso a DuleDat cuando se confirme.
+- [x] Añadir el enlace oficial de acceso a DuleDat: `https://duledat.thearkheon.com/`
 - [ ] URL pública de Google Play para DuleDat.
 - [ ] URL pública real de Ukke cuando se lance.
 - [ ] PNG PWA de 192×192 y 512×512.

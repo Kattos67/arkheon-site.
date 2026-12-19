@@ -5,45 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARKHEON — DuleDat, Ukke y Namaked</title>
   <meta name="description" content="DuleDat está disponible como PWA; Ukke y Namaked, un himnario trilingüe, están en desarrollo en ARKHEON." />
-  <meta name="theme-color" content="#050507" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/ARKHEON-32.png" />
+  <link rel="canonical" href="https://thearkheon.com/" />
+  <link rel="icon" href="/assets/ARKHEON-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/assets/ARKHEON-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/assets/ARKHEON-192.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
-
-  <!-- Google AdSense - ARKHEON -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2599103927655304" crossorigin="anonymous"></script>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#050507" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ARKHEON" />
+  <meta property="og:title" content="ARKHEON — DuleDat, Ukke y Namaked" />
+  <meta property="og:description" content="DuleDat está disponible como PWA; Ukke y Namaked, un himnario trilingüe, están en desarrollo en ARKHEON." />
+  <meta property="og:url" content="https://thearkheon.com/" />
+  <meta property="og:image" content="https://thearkheon.com/assets/ARKHEON-512.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ARKHEON, herramientas digitales libres y gratuitas" />
+  <meta property="og:image" content="https://thearkheon.com/assets/og-image.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ARKHEON, herramientas digitales libres y gratuitas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ARKHEON — DuleDat, Ukke y Namaked" />
+  <meta name="twitter:description" content="DuleDat está disponible como PWA; Ukke y Namaked, un himnario trilingüe, están en desarrollo en ARKHEON." />
+  <meta name="twitter:image" content="https://thearkheon.com/assets/ARKHEON-512.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
   
   <!-- Google Fonts: Inter & Cinzel / Space Grotesk for monolithic display feel -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#050507',
-            slateDark: '#0b0d12',
-            cardDark: '#0f1219',
-            accentCyan: '#38bdf8',
-            accentGold: '#eab308',
-          },
-          animation: {
-            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     /* Base obsidian atmosphere */
@@ -69,61 +61,17 @@
       background: #38bdf8;
     }
 
-    .logo-shimmer-overlay {
-      pointer-events: none;
-      mix-blend-mode: screen;
-    }
-
-    .logo-peak-sparkle,
-    .logo-crossing-sparkle {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .logo-peak-sparkle {
-      animation: peak-sparkle 5.4s ease-in-out infinite;
-    }
-
-    .logo-crossing-sparkle {
-      animation: crossing-sparkle 5.4s ease-in-out infinite;
-    }
-
-    @keyframes peak-sparkle {
-      0%, 31%, 100% {
-        opacity: 0;
-        transform: scale(0.25);
-      }
-      38% {
-        opacity: 0.45;
-        transform: scale(0.8);
-      }
-      42% {
-        opacity: 1;
-        transform: scale(1.15);
-      }
-      49% {
-        opacity: 0;
-        transform: scale(0.55);
-      }
-    }
-
-    @keyframes crossing-sparkle {
-      0%, 49%, 100% {
-        opacity: 0;
-        transform: scale(0.35);
-      }
-      52% {
-        opacity: 0.8;
-        transform: scale(1);
-      }
-      58% {
-        opacity: 0;
-        transform: scale(0.55);
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .logo-shimmer-overlay {
+      .reveal,
+      .lang-fade,
+      .spotlight-card,
+      .magnetic-btn {
+        transition: none;
+      }
+    }
+    @media (max-width: 359px) {
+      .header-brand-text,
+      .header-mobile-contact {
         display: none;
       }
     }
@@ -203,14 +151,14 @@
 
   <!-- Floating Minimal Header -->
   <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4">
-    <nav class="max-w-5xl mx-auto rounded-2xl bg-[#090b10]/80 backdrop-blur-xl border border-white/[0.08] px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl shadow-black/60">
+    <nav class="w-full max-w-5xl mx-auto rounded-2xl bg-[#090b10]/80 backdrop-blur-xl border border-white/[0.08] px-3 sm:px-6 py-3 flex items-center justify-between gap-2 shadow-2xl shadow-black/60">
       
       <!-- Brand Identity -->
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+      <a href="#top" class="flex items-center gap-3 group rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-[#090b10]">
         <div class="relative w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.03] border border-white/10 group-hover:border-sky-400/50 transition-colors duration-300">
-          <img src="/assets/ARKHEON-transparent.png" alt="" class="w-7 h-7 object-contain">
+          <img src="/assets/ARKHEON-transparent.png" alt="" width="512" height="512" class="w-7 h-7 object-contain">
         </div>
-        <span class="font-display font-bold tracking-[0.22em] text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">
+        <span class="header-brand-text font-display font-bold tracking-[0.22em] text-sm sm:text-base text-white group-hover:text-sky-300 transition-colors">
           ARKHEON
         </span>
       </a>
@@ -222,26 +170,18 @@
         <a href="#contact" class="hover:text-white transition-colors lang-fade" data-i18n="nav_contact">Contacto</a>
       </div>
 
-      <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-
       <!-- Language Switcher Toggle -->
-      <div class="flex items-center gap-1 p-1 rounded-xl bg-black/60 border border-white/10" role="group" aria-label="Language selector">
+      <div class="flex items-center gap-1">
+        <a href="#contact" class="header-mobile-contact md:hidden mr-1 px-2 py-2 rounded-lg text-[11px] font-semibold tracking-wide text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400 lang-fade" data-i18n="nav_contact">Contacto</a>
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-black/60 border border-white/10" role="group" aria-label="Language selector">
         <button id="btn-es" onclick="setLanguage('es')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm">
           ES
         </button>
         <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 text-slate-400 hover:text-white border border-transparent">
           EN
         </button>
+        </div>
       </div>
-    </nav>
-    <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-[#090b10]/95 backdrop-blur-xl border border-white/[0.08] p-2 shadow-2xl shadow-black/60">
-      <a href="#apps" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white lang-fade" data-i18n="nav_apps">Aplicaciones</a>
-      <a href="#vision" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white lang-fade" data-i18n="nav_vision">Visión y Apoyo</a>
-      <a href="#contact" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white lang-fade" data-i18n="nav_contact">Contacto</a>
     </nav>
   </header>
 
@@ -252,67 +192,9 @@
     <section class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-28 pb-16 text-center">
       <div class="max-w-3xl mx-auto flex flex-col items-center">
         
-        <!-- Status Pill -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-8 shadow-lg">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
-          </span>
-          <span class="text-xs font-medium tracking-[0.16em] uppercase text-slate-300 lang-fade" data-i18n="hero_badge">
-            Proyecto individual en desarrollo
-          </span>
-        </div>
-
-        <!-- Monumental Animated 'A' Emblem -->
-        <div class="relative w-36 h-36 sm:w-44 sm:h-44 mb-8 flex items-center justify-center group" id="hero-emblem">
-          <!-- Ambient Halo -->
-          <div class="absolute inset-2 rounded-full bg-sky-500/15 blur-2xl group-hover:bg-sky-400/25 transition-all duration-700"></div>
-          <div class="absolute inset-6 rounded-full bg-amber-400/10 blur-xl group-hover:bg-amber-400/20 transition-all duration-700"></div>
-          
-          <img src="/assets/ARKHEON-transparent.png" alt="Logotipo oficial de ARKHEON" class="relative w-full h-full object-contain">
-          <svg class="logo-shimmer-overlay absolute inset-0 w-full h-full" viewBox="0 0 512 512" aria-hidden="true">
-            <defs>
-              <mask id="logo-shimmer-surface" x="0" y="0" width="512" height="512" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style="mask-type: alpha">
-                <image href="/assets/ARKHEON-transparent.png" width="512" height="512" />
-              </mask>
-              <path id="logo-shimmer-route" d="M 35 470 L 255 39 L 476 470" />
-              <radialGradient id="logo-shimmer-glow">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
-                <stop offset="0.24" stop-color="#c9f7ff" stop-opacity="0.8" />
-                <stop offset="0.62" stop-color="#38bdf8" stop-opacity="0.38" />
-                <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="logo-shimmer-streak" x1="0" y1="0.5" x2="1" y2="0.5">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
-                <stop offset="0.38" stop-color="#dffbff" stop-opacity="0.75" />
-                <stop offset="0.5" stop-color="#ffffff" stop-opacity="1" />
-                <stop offset="0.62" stop-color="#dffbff" stop-opacity="0.75" />
-                <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
-              </linearGradient>
-              <filter id="logo-shimmer-blur" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="5" />
-              </filter>
-            </defs>
-            <g mask="url(#logo-shimmer-surface)">
-              <g opacity="0">
-                <ellipse rx="64" ry="20" fill="url(#logo-shimmer-glow)" filter="url(#logo-shimmer-blur)" />
-                <ellipse rx="54" ry="6" fill="url(#logo-shimmer-streak)" />
-                <animateMotion dur="5.4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.76;1" calcMode="spline" keySplines="0.42 0 0.58 1;0 0 1 1">
-                  <mpath href="#logo-shimmer-route" />
-                </animateMotion>
-                <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.67;0.79;1" dur="5.4s" repeatCount="indefinite" />
-              </g>
-            </g>
-            <g class="logo-peak-sparkle" transform="translate(255 39)">
-              <circle r="32" fill="url(#logo-shimmer-glow)" filter="url(#logo-shimmer-blur)" />
-              <path d="M0 -31V31 M-31 0H31 M-18 -18L18 18 M18 -18L-18 18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
-              <circle r="4" fill="#ffffff" />
-            </g>
-            <g class="logo-crossing-sparkle" transform="translate(366 256)">
-              <circle r="23" fill="url(#logo-shimmer-glow)" filter="url(#logo-shimmer-blur)" />
-              <path d="M0 -17V17 M-17 0H17" fill="none" stroke="#e8fbff" stroke-width="1.4" stroke-linecap="round" />
-            </g>
-          </svg>
+        <!-- Official ARKHEON Logo -->
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 mb-8 flex items-center justify-center" id="hero-emblem">
+          <img src="/assets/ARKHEON-transparent.png" alt="Logotipo oficial de ARKHEON" width="512" height="512" class="w-full h-full object-contain">
         </div>
 
         <!-- Main Title -->
@@ -358,7 +240,7 @@
             Aplicaciones de ARKHEON
           </h2>
           <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto lang-fade" data-i18n="apps_desc">
-            DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo. Sin costos ocultos ni suscripciones.
+            DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.
           </p>
         </div>
 
@@ -381,8 +263,10 @@
 
               <!-- App Icon + Name -->
               <div class="flex items-center gap-4 mb-5">
-                <div class="w-12 h-12 rounded-2xl overflow-hidden bg-sky-500/10 border border-sky-400/30 shrink-0">
-                  <img src="/assets/DuleDat.webp" alt="DuleDat" class="w-full h-full object-cover">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/20 to-emerald-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
                 </div>
                 <div>
                   <h3 class="font-display text-2xl font-bold text-white tracking-wide">DuleDat</h3>
@@ -394,7 +278,6 @@
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="duledat_desc">
                 Aplicación educativa trilingüe (Dulegaya, Español e Inglés) diseñada para aprender y explorar el idioma Dulegaya de forma clara y accesible.
               </p>
-
             </div>
 
             <!-- Bottom Platform Metadata -->
@@ -403,7 +286,7 @@
                 <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                <span class="lang-fade" data-i18n="duledat_pwa">Disponible hoy como App Web (PWA)</span>
+                <span class="lang-fade" data-i18n="duledat_pwa">Disponible como aplicación web instalable (PWA)</span>
               </div>
               <div class="flex items-center gap-2 text-xs text-slate-400">
                 <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -430,8 +313,10 @@
 
               <!-- App Icon + Name -->
               <div class="flex items-center gap-4 mb-5">
-                <div class="w-12 h-12 rounded-2xl overflow-hidden bg-amber-500/10 border border-amber-400/30 shrink-0">
-                  <img src="/assets/Ukke.webp" alt="Ukke" class="w-full h-full object-cover">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-sky-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                  </svg>
                 </div>
                 <div>
                   <h3 class="font-display text-2xl font-bold text-white tracking-wide">Ukke</h3>
@@ -441,7 +326,7 @@
 
               <!-- Description -->
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="ukke_desc">
-                Aplicación en desarrollo para compartir tus paquetes de datos de forma ilimitada con tus amigos y familiares cuando más lo necesiten.
+                Aplicación en desarrollo centrada en facilitar la conexión compartida con amigos y familiares. Sus funciones finales se anunciarán cuando esté lista.
               </p>
             </div>
 
@@ -489,7 +374,7 @@
 
               <!-- Description -->
               <p class="text-sm text-slate-300 leading-relaxed mb-6 lang-fade" data-i18n="namaked_desc">
-                Himnario trilingüe: Dulegaya, Español e Inglés. Disponible 100% offline e incluye buscador de letras de canciones por internet.
+                Himnario trilingüe en Dulegaya, Español e Inglés, disponible 100% offline e incluye buscador de letras de canciones por internet.
               </p>
             </div>
 
@@ -542,7 +427,7 @@
               </div>
               <h3 class="font-display text-base font-bold text-white mb-2 lang-fade" data-i18n="pillar1_title">Siempre Gratuitas</h3>
               <p class="text-xs sm:text-sm text-slate-400 leading-relaxed lang-fade" data-i18n="pillar1_desc">
-                Las aplicaciones de ARKHEON son gratuitas. DuleDat está disponible como PWA; informaremos sobre otras plataformas cuando se confirme su disponibilidad.
+                Las aplicaciones de ARKHEON son gratuitas. DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.
               </p>
             </div>
 
@@ -633,13 +518,22 @@
   <footer class="relative z-10 border-t border-white/[0.07] bg-black/50 backdrop-blur-md py-10 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center gap-3">
-        <img src="/assets/ARKHEON-transparent.png" alt="" class="w-5 h-5 object-contain">
+        <img src="/assets/ARKHEON-transparent.png" alt="" width="512" height="512" class="w-5 h-5 object-contain">
         <span class="font-display font-bold tracking-[0.22em] text-sm text-white">ARKHEON</span>
       </div>
 
-      <p class="text-xs text-slate-400 lang-fade" data-i18n="footer_note">
-        DuleDat disponible • Ukke y Namaked en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.
-      </p>
+      <div class="text-xs text-slate-400 text-center sm:text-right">
+        <p class="lang-fade" data-i18n="footer_note">
+          DuleDat disponible • Ukke y Namaked en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.
+        </p>
+        <p class="mt-2 lang-fade" data-i18n="footer_ads_notice">
+          La publicidad está pausada en este sitio mientras se configura el consentimiento.
+        </p>
+        <div class="mt-2 flex justify-center sm:justify-end gap-4">
+          <a href="/privacy.html" class="hover:text-sky-300 underline underline-offset-2 lang-fade" data-i18n="footer_privacy">Privacidad y cookies</a>
+          <a href="/terms.html" class="hover:text-sky-300 underline underline-offset-2 lang-fade" data-i18n="footer_terms">Términos</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -653,37 +547,33 @@
         nav_apps: "Aplicaciones",
         nav_vision: "Visión y Apoyo",
         nav_contact: "Contacto",
-        mobile_nav_label: "Navegación móvil",
-        mobile_menu_open: "Abrir menú de navegación",
-        mobile_menu_close: "Cerrar menú de navegación",
-        hero_badge: "Proyecto individual en desarrollo",
         hero_subtitle: "Desde las sombras del código nace una iniciativa independiente dedicada a crear herramientas digitales útiles y accesibles.",
         hero_note: "DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.",
         hero_cta_apps: "Explorar Aplicaciones",
         hero_cta_vision: "Sobre el Proyecto",
         apps_kicker: "Ecosistema",
         apps_title: "Aplicaciones de ARKHEON",
-        apps_desc: "DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo. Sin costos ocultos ni suscripciones.",
+        apps_desc: "DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.",
         badge_free: "100% Gratis",
         duledat_status: "Disponible • PWA",
         duledat_tag: "Educación Trilingüe",
         duledat_desc: "Aplicación educativa trilingüe (Dulegaya, Español e Inglés) diseñada para aprender y explorar el idioma Dulegaya de forma clara y accesible.",
-        duledat_pwa: "Disponible hoy como App Web (PWA)",
+        duledat_pwa: "Disponible como aplicación web instalable (PWA)",
         duledat_link_soon: "Enlace oficial de acceso próximamente",
         ukke_status: "En Desarrollo",
         ukke_tag: "Conexión Compartida",
-        ukke_desc: "Aplicación en desarrollo para compartir tus paquetes de datos de forma ilimitada con tus amigos y familiares cuando más lo necesiten.",
+        ukke_desc: "Aplicación en desarrollo centrada en facilitar la conexión compartida con amigos y familiares. Sus funciones finales se anunciarán cuando esté lista.",
         no_early_test: "Sin pruebas anticipadas por ahora",
-        ukke_release: "Será PWA y llegará a Play Store",
+        ukke_release: "Sin fecha de lanzamiento anunciada",
         namaked_status: "En Desarrollo",
         namaked_tag: "Himnario Trilingüe",
-        namaked_desc: "Himnario trilingüe: Dulegaya, Español e Inglés. Disponible 100% offline e incluye buscador de letras de canciones por internet.",
+        namaked_desc: "Himnario trilingüe en Dulegaya, Español e Inglés, disponible 100% offline e incluye buscador de letras de canciones por internet.",
         namaked_release: "Será PWA y llegará a Play Store",
         vision_kicker: "Principios Claros",
         vision_title: "Un Proyecto Individual, Libre y Transparente",
         vision_intro: "ARKHEON no es una empresa ni una organización. Es el trabajo independiente de una sola persona construyendo aplicaciones gratuitas para que cualquiera pueda usarlas sin barreras.",
         pillar1_title: "Siempre Gratuitas",
-        pillar1_desc: "Todas las aplicaciones de ARKHEON son y serán completamente gratis. DuleDat ya funciona como PWA; Ukke y Namaked están en desarrollo.",
+        pillar1_desc: "Las aplicaciones de ARKHEON son gratuitas. DuleDat está disponible como PWA; Ukke y Namaked están en desarrollo.",
         pillar2_title: "Sostenibilidad Honesta",
         pillar2_desc: "El proyecto se mantendrá únicamente mediante anuncios discretos y apoyos voluntarios de quienes valoren estas herramientas.",
         pillar3_title: "Sin Pruebas Anticipadas",
@@ -701,33 +591,32 @@
         contact_success: "Mensaje enviado. Gracias; te responderé pronto.",
         contact_error: "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.",
         footer_note: "DuleDat disponible • Ukke y Namaked en desarrollo • Apps gratuitas • Anuncios en las apps y apoyo voluntario.",
+        footer_ads_notice: "La publicidad está pausada en este sitio mientras se configura el consentimiento.",
+        footer_privacy: "Privacidad y cookies",
+        footer_terms: "Términos",
       },
       en: {
         nav_apps: "Apps",
         nav_vision: "Vision & Support",
         nav_contact: "Contact",
-        mobile_nav_label: "Mobile navigation",
-        mobile_menu_open: "Open navigation menu",
-        mobile_menu_close: "Close navigation menu",
-        hero_badge: "Solo project in development",
         hero_subtitle: "From the shadows of code rises an independent effort dedicated to building useful and accessible digital tools.",
         hero_note: "DuleDat is available as a PWA; Ukke and Namaked are in development.",
         hero_cta_apps: "Explore Apps",
         hero_cta_vision: "About the Project",
         apps_kicker: "Ecosystem",
         apps_title: "ARKHEON Applications",
-        apps_desc: "DuleDat is available as a PWA; Ukke and Namaked are in development. No hidden fees or subscriptions.",
+        apps_desc: "DuleDat is available as a PWA; Ukke and Namaked are in development.",
         badge_free: "100% Free",
         duledat_status: "Available • PWA",
         duledat_tag: "Trilingual Education",
         duledat_desc: "Trilingual educational app (Dulegaya, Spanish, and English) built to learn and explore the Dulegaya language in a clear and approachable way.",
-        duledat_pwa: "Available today as a Web App (PWA)",
+        duledat_pwa: "Available as an installable web app (PWA)",
         duledat_link_soon: "Official access link coming soon",
         ukke_status: "In Development",
         ukke_tag: "Shared Connection",
-        ukke_desc: "App currently in development to share your mobile data packages with friends and family whenever they need it.",
+        ukke_desc: "An app in development focused on making it easier to share connectivity with friends and family. Its final features will be announced when it is ready.",
         no_early_test: "No early testing available yet",
-        ukke_release: "Will launch as a PWA and on Play Store",
+        ukke_release: "No release date announced",
         namaked_status: "In Development",
         namaked_tag: "Trilingual Hymnal",
         namaked_desc: "A trilingual hymnbook in Dulegaya, Spanish, and English. Available 100% offline, with an online search for song lyrics.",
@@ -736,7 +625,7 @@
         vision_title: "An Independent, Free, and Transparent Project",
         vision_intro: "ARKHEON is not a company or an organization. It is the independent work of a single person building free apps so anyone can use them without barriers.",
         pillar1_title: "Always Free",
-        pillar1_desc: "Every ARKHEON app is and will always be completely free. DuleDat already works as a PWA; Ukke and Namaked are in development.",
+        pillar1_desc: "ARKHEON apps are free. DuleDat is available as a PWA; Ukke and Namaked are in development.",
         pillar2_title: "Honest Sustainability",
         pillar2_desc: "The project will sustain itself solely through unobtrusive ads and voluntary support from those who value these tools.",
         pillar3_title: "No Early Testing",
@@ -754,6 +643,9 @@
         contact_success: "Message sent. Thank you; I will reply soon.",
         contact_error: "The message could not be sent. Check your connection and try again.",
         footer_note: "DuleDat available • Ukke and Namaked in development • Free apps • In-app ads and voluntary support.",
+        footer_ads_notice: "Advertising is paused on this site while consent settings are configured.",
+        footer_privacy: "Privacy & cookies",
+        footer_terms: "Terms",
       }
     };
 
@@ -776,8 +668,6 @@
         btnEs.className = "px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wider transition-all duration-300 text-slate-400 hover:text-white border border-transparent";
       }
 
-      setMobileMenuOpen(document.getElementById('mobile-menu-toggle').getAttribute('aria-expanded') === 'true');
-
       // Smooth kinetic fade out/in
       document.body.classList.add('lang-switching');
       setTimeout(() => {
@@ -790,35 +680,6 @@
         document.body.classList.remove('lang-switching');
       }, 180);
     }
-
-    function toggleMobileMenu() {
-      const isOpen = document.getElementById('mobile-menu-toggle').getAttribute('aria-expanded') === 'true';
-      setMobileMenuOpen(!isOpen);
-    }
-
-    function setMobileMenuOpen(isOpen) {
-      const button = document.getElementById('mobile-menu-toggle');
-      const menu = document.getElementById('mobile-menu');
-      const icon = document.getElementById('mobile-menu-icon');
-
-      menu.classList.toggle('hidden', !isOpen);
-      menu.setAttribute('aria-label', translations[currentLang].mobile_nav_label);
-      button.setAttribute('aria-expanded', String(isOpen));
-      button.setAttribute('aria-label', translations[currentLang][isOpen ? 'mobile_menu_close' : 'mobile_menu_open']);
-      icon.setAttribute('d', isOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16');
-    }
-
-    document.querySelectorAll('#mobile-menu a').forEach(link => {
-      link.addEventListener('click', () => setMobileMenuOpen(false));
-    });
-
-    document.addEventListener('keydown', event => {
-      const button = document.getElementById('mobile-menu-toggle');
-      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-        setMobileMenuOpen(false);
-        button.focus();
-      }
-    });
 
     // ==========================================
     // 2. CONTACT FORM SUBMISSION
@@ -882,6 +743,9 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+    }
 
     // ==========================================
     // 5. INTERACTIVE OBSIDIAN PARTICLE CONSTELLATION
@@ -889,6 +753,7 @@
     window.onload = function () {
       const canvas = document.getElementById('arkheon-canvas');
       const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let width, height;
       let particles = [];
       const mouse = { x: null, y: null, radius: 160 };
@@ -986,7 +851,9 @@
       }
 
       resizeCanvas();
-      animate();
+      if (!reducedMotion.matches) {
+        animate();
+      }
     };
   </script>
 </body>

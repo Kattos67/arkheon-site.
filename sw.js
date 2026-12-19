@@ -1,16 +1,13 @@
-const CACHE = "arkheon-v4";
+const CACHE = "arkheon-v10";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/favicon.svg",
   "/assets/ARKHEON-transparent.png",
   "/assets/ARKHEON-32.png",
   "/assets/ARKHEON-192.png",
   "/assets/ARKHEON-512.png",
-  "/assets/DuleDat.webp",
-  "/assets/Ukke.webp",
-  "/assets/Namaked.webp",
+  "/assets/site.css",
   "/privacy.html",
   "/terms.html"
 ];

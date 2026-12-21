@@ -34,15 +34,12 @@ Instala Node.js, ejecuta `npm install` y `npm run build:css`, y luego abre la ca
 6. En **Custom domains**, añade `thearkheon.com` y `www.thearkheon.com`.
 7. Cloudflare emitirá y renovará HTTPS automáticamente.
 
-AdSense está pausado en la página principal hasta configurar y verificar un CMP adecuado desde la cuenta de AdSense. Los anuncios en aplicaciones independientes requieren sus propias políticas y configuración de consentimiento.
-
 ## Debes confirmar
 
 - [x] Añadir el enlace oficial de acceso a DuleDat: `https://duledat.thearkheon.com/`
 - [ ] URL pública de Google Play para DuleDat.
 - [ ] URL pública real de Ukke cuando se lance.
 - [ ] PNG PWA de 192×192 y 512×512.
-- [ ] Configurar el CMP en AdSense antes de volver a activar el script publicitario.
 - [ ] Capturas y política propia de DuleDat.
 - [ ] Nombre legal o responsable que deba aparecer en las políticas.
 - [ ] Revisar textos legales si comienzas a recoger pagos o datos personales.
